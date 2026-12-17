@@ -1,0 +1,1 @@
+import{z as e}from"./index-CT-HA3Bc.js";var t=e(),n=()=>(0,t.jsx)(`p`,{className:`p-10 text-center text-muted-foreground`,children:`This shelf wandered off somewhere.`});export{n as notFoundComponent};

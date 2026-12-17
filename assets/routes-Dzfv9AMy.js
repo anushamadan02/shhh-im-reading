@@ -1,0 +1,1 @@
+import{z as e}from"./index-CT-HA3Bc.js";var t=e(),n=()=>(0,t.jsx)(`p`,{className:`p-10 text-center text-muted-foreground`,children:`The library door is stuck. Give the page a refresh and it should budge.`});export{n as errorComponent};
