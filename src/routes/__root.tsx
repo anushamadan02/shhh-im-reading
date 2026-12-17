@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { library } from "@/data/books";
+import { sitePath } from "@/lib/site-path";
 
 function NotFoundComponent() {
   return (
@@ -65,7 +66,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             Have another go
           </button>
           <a
-            href="/"
+            href={sitePath("/")}
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
             Back to the shelves
@@ -111,7 +112,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Lobster&family=Lora:ital,wght@0,400;0,500;1,400&family=Pacifico&display=swap",
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: sitePath("/favicon.svg"), type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,

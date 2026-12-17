@@ -1,3 +1,4 @@
+import { sitePath } from "@/lib/site-path";
 import { matchesQuery } from "@/lib/fuzzy-search";
 import { GENRES, type Book, type GenreId } from "@/data/books";
 
@@ -35,7 +36,7 @@ export function amazonHref(book: Book): string {
 }
 
 export function pdfHref(book: Book): string {
-  return `/books/${book.pdf}`;
+  return sitePath(`/books/${book.pdf}`);
 }
 
 /** A long rack (books already read) never holds more than this many books; the rest go on the next rack. */

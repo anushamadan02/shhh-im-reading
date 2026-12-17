@@ -1,5 +1,4 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { library } from "@/data/books";
 import { Check } from "lucide-react";
 import { useState, type FormEvent } from "react";
@@ -8,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Book } from "@/data/books";
-import { markBookRead } from "@/lib/library-edits.functions";
+import { markBookRead } from "@/lib/library-store";
 import { rememberedPasscode, rememberPasscode } from "@/lib/passcode-memory";
 
 const MESSAGES = {
@@ -20,14 +19,13 @@ const MESSAGES = {
 /** For a book still to be read: tick it off, say which year, and it moves to the read racks. */
 export function MarkAsRead({ book, queryKey }: { book: Book; queryKey: readonly string[] }) {
   const queryClient = useQueryClient();
-  const markRead = useServerFn(markBookRead);
   const [asking, setAsking] = useState(false);
   const [year, setYear] = useState(() => String(new Date().getFullYear()));
   const [passcode, setPasscode] = useState(rememberedPasscode);
   const [message, setMessage] = useState("");
 
   const mutation = useMutation({
-    mutationFn: () => markRead({ data: { passcode, bookId: book.id, readYear: Number(year) } }),
+    mutationFn: () => markBookRead({ passcode, bookId: book.id, readYear: Number(year) }),
     onSuccess: async (result) => {
       if (!result.ok) {
         if (result.reason === "passcode") rememberPasscode("");

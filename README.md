@@ -4,11 +4,9 @@ A coastal reading library with searchable wooden racks, real book covers, summar
 
 ## Website
 
-The full app includes server-side editing and shared saving. Its final public hosting setup is pending; a static-only host cannot run those features by itself.
+https://anushamadan02.github.io/shhh-im-reading/
 
-- GitHub Pages: https://anushamadan02.github.io/Anusha_Library/
-
-The full source is included in this repository. GitHub Pages hosting has not yet been configured.
+The site is served as static files from the `gh-pages` branch. Reading, searching and rearranging work for everyone; adding, removing and marking books as read ask for the owner's passcode, which the database checks.
 
 ## Features
 
@@ -27,7 +25,7 @@ bun install
 bun run dev
 ```
 
-The app requires the connected Cloud environment for persistent reads and writes. Private environment settings and the library passcode are deliberately excluded from this repository; do not commit them. Private credentials belong in the hosting environment.
+The app reads and saves through its cloud database. Create a `.env` with `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (both public values). The library passcode is never stored in this repository.
 
 ```sh
 bun run test --maxWorkers=2
@@ -36,8 +34,12 @@ bun run build
 
 ## Content and deployment
 
-Starting books and library names are in `src/data/books.ts`. Live additions, removals, reading years, and rack order are stored in the connected cloud service, not in the source export. Media pointers in `src/assets/` refer to hosted assets.
+Starting books and library names are in `src/data/books.ts`. Books added or removed on the site, reading years and rack order are stored in the cloud database, so they need no rebuild.
 
-Source changes need deploying before they appear on the full website. This repository is a source export, not an automatic two-way sync.
+To rebuild the GitHub Pages copy, run the dev server and then:
 
-A GitHub Pages deployment requires a static frontend and separate hosting for server-side functionality.
+```sh
+scripts/build-pages.sh /shhh-im-reading/
+```
+
+The static site is written to `pages-site/`; its contents go on the `gh-pages` branch.

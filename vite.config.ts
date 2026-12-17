@@ -9,8 +9,14 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// Set PAGES_BASE (e.g. "/shhh-im-reading/") to build the static copy for GitHub Pages:
+// the page is rendered in the browser and every file is addressed under that folder.
+const pagesBase = process.env["PAGES_BASE"];
+
 export default defineConfig({
+  ...(pagesBase ? { vite: { base: pagesBase } } : {}),
   tanstackStart: {
+    ...(pagesBase ? { spa: { enabled: true } } : {}),
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },

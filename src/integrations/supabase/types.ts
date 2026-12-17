@@ -67,12 +67,59 @@ export type Database = {
         }
         Relationships: []
       }
+      library_secret: {
+        Row: {
+          id: boolean
+          passcode_hash: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: boolean
+          passcode_hash: string
+          updated_at?: string
+        }
+        Update: {
+          id?: boolean
+          passcode_hash?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      library_add_book: {
+        Args: {
+          p_author: string
+          p_isbn: string
+          p_passcode: string
+          p_read_year: number
+          p_summary: string
+          p_title: string
+        }
+        Returns: string
+      }
+      library_mark_read: {
+        Args: { p_book_id: string; p_passcode: string; p_read_year: number }
+        Returns: string
+      }
+      library_remove_book: {
+        Args: { p_book_id: string; p_passcode: string }
+        Returns: string
+      }
+      library_restore_book: {
+        Args: { p_book_id: string; p_passcode: string }
+        Returns: string
+      }
+      library_save_order: {
+        Args: { p_book_ids: string[]; p_section: string }
+        Returns: string
+      }
+      library_set_passcode: { Args: { p_passcode: string }; Returns: undefined }
+      library_unlock: { Args: { p_passcode: string }; Returns: string }
     }
     Enums: {
       [_ in never]: never

@@ -5,6 +5,7 @@
  * PDFs go in /public/books/ and must be named exactly as each book's `pdf` field.
  */
 
+import { sitePath } from "@/lib/site-path";
 import sheWhoRemainsCover from "@/assets/she-who-remains-cover.jpg.asset.json";
 
 export const library = {
@@ -721,7 +722,7 @@ export const books: Book[] = [
   },
   {
     id: "she-who-remains",
-    coverUrl: sheWhoRemainsCover.url,
+    coverUrl: sitePath(sheWhoRemainsCover.url),
     title: "She Who Remains",
     author: "Rene Karabash",
     genres: [],

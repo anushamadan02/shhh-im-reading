@@ -33,6 +33,10 @@ use the editor.
 - Names, personal notes and the starting book entries live in `src/data/books.ts`; components never hard-code them. Why: the owner edits content in one file.
 - Books added or removed in the app are rows in the Lovable Cloud table `library_edits`, merged over the starting list by `applyEdits` in `src/lib/library-edits.ts`. Why: edits must persist without changing code.
 - The book order is saved per section in the Lovable Cloud table `library_order` and applied by `applyOrder` in `src/lib/library-edits.ts`. Why: the arrangement must persist and stay independent of the starting list.
-- Library writes go through server functions that check the `LIBRARY_PASSCODE` secret; the tables have no public write policy. Why: only the owner may edit.
-- Exception: saving the book order needs no passcode; `saveOrder` keeps only that section's real book ids via `cleanOrder`. Why: the owner wants any visitor to rearrange racks.
+- All library reads and writes run in the browser through `src/lib/library-store.ts`; there are no server functions or edge functions for them. Why: the site is hosted as static files on GitHub Pages.
+- Library writes call `SECURITY DEFINER` database functions (`library_add_book`, `library_remove_book`, `library_mark_read`, `library_restore_book`) that check the passcode against the bcrypt hash in `library_secret`; the tables have no public write policy. Why: only the owner may edit, with no server to check it.
+- The passcode is changed only with the service-role-only function `library_set_passcode`. Why: the hash in the database is the single source of truth.
+- Exception: `library_save_order` needs no passcode and keeps a bounded list of distinct, plain book ids; `applyOrder` ignores ids that are not on the rack. Why: the owner wants any visitor to rearrange racks.
+- Root-relative URLs (hosted pictures, `/books/` PDFs, the favicon) go through `sitePath` in `src/lib/site-path.ts`, and the router's `basepath` is `import.meta.env.BASE_URL`. Why: GitHub Pages serves the site from a sub-folder.
+- The GitHub Pages copy is built by `scripts/build-pages.sh <base>` (SPA shell, pictures copied in) and pushed to the `gh-pages` branch. Why: Pages serves static files only.
 - Book PDFs are static files in `public/books/`, named by each book's `pdf` field. Why: no backend is needed to serve them.

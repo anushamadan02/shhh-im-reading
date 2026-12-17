@@ -1,5 +1,4 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { Pencil, Plus, RotateCcw, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
@@ -18,7 +17,7 @@ import type { Book } from "@/data/books";
 import { lookUpBook } from "@/lib/book-lookup";
 import { matchesQuery } from "@/lib/fuzzy-search";
 import type { EditResult } from "@/lib/library-edits";
-import { addBook, removeBook, restoreBook, unlockLibrary } from "@/lib/library-edits.functions";
+import { addBook, removeBook, restoreBook, unlockLibrary } from "@/lib/library-store";
 
 const MESSAGES = {
   passcode: "Nope, that's not the secret word.",
@@ -34,10 +33,6 @@ interface EditLibraryProps {
 
 export function EditLibrary({ books, removed, queryKey }: EditLibraryProps) {
   const queryClient = useQueryClient();
-  const unlock = useServerFn(unlockLibrary);
-  const add = useServerFn(addBook);
-  const remove = useServerFn(removeBook);
-  const restore = useServerFn(restoreBook);
 
   const [passcode, setPasscode] = useState("");
   const [unlocked, setUnlocked] = useState(false);
@@ -62,7 +57,7 @@ export function EditLibrary({ books, removed, queryKey }: EditLibraryProps) {
   };
 
   const unlockMutation = useMutation({
-    mutationFn: () => unlock({ data: { passcode } }),
+    mutationFn: () => unlockLibrary({ passcode }),
     onSuccess: (result) => {
       setUnlocked(result.ok);
       setMessage(result.ok ? "" : MESSAGES[result.reason]);
@@ -71,9 +66,7 @@ export function EditLibrary({ books, removed, queryKey }: EditLibraryProps) {
   });
   const addMutation = useMutation({
     mutationFn: () =>
-      add({
-        data: { passcode, title, author, readYear: year ? Number(year) : null, summary, isbn },
-      }),
+      addBook({ passcode, title, author, readYear: year ? Number(year) : null, summary, isbn }),
     onSuccess: async (result) => {
       if (await settle(result, `“${title.trim()}” has moved in!`)) {
         setTitle("");
@@ -132,12 +125,12 @@ export function EditLibrary({ books, removed, queryKey }: EditLibraryProps) {
     };
   }, [title, unlocked]);
   const removeMutation = useMutation({
-    mutationFn: (book: Book) => remove({ data: { passcode, bookId: book.id } }),
+    mutationFn: (book: Book) => removeBook({ passcode, bookId: book.id }),
     onSuccess: (result, book) => settle(result, `“${book.title}” has left the building.`),
     onError: () => setMessage(MESSAGES.failed),
   });
   const restoreMutation = useMutation({
-    mutationFn: (book: Book) => restore({ data: { passcode, bookId: book.id } }),
+    mutationFn: (book: Book) => restoreBook({ passcode, bookId: book.id }),
     onSuccess: (result, book) => settle(result, `“${book.title}” is back where it belongs.`),
     onError: () => setMessage(MESSAGES.failed),
   });

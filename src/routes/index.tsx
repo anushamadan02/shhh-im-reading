@@ -10,7 +10,6 @@ import {
 import { SortableContext, horizontalListSortingStrategy } from "@dnd-kit/sortable";
 import { queryOptions, useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { Search } from "lucide-react";
 import { useState, type CSSProperties } from "react";
 
@@ -27,6 +26,7 @@ import moneyPlant from "@/assets/bottom-rack-money-plant.asset.json";
 import globe from "@/assets/bottom-rack-globe.asset.json";
 import ship from "@/assets/first-rack-ship.asset.json";
 import { books as startingBooks, library } from "@/data/books";
+import { sitePath } from "@/lib/site-path";
 import {
   BOOKS_PER_SHELF,
   bookSize,
@@ -42,18 +42,18 @@ import {
   removedBooks,
   type LibraryOrder,
 } from "@/lib/library-edits";
-import { getLibraryEdits, getLibraryOrder, saveLibraryOrder } from "@/lib/library-edits.functions";
+import { getLibraryEdits, getLibraryOrder, saveLibraryOrder } from "@/lib/library-store";
 
 /** Ornaments for the three original racks, top to bottom. Racks added later carry none. */
 const START_DECOR = [
-  { src: hydrangeas.url, width: 1089, height: 1319 },
-  { src: moneyPlant.url, width: 552, height: 720 },
-  { src: seashellJar.url, width: 405, height: 900 },
+  { src: sitePath(hydrangeas.url), width: 1089, height: 1319 },
+  { src: sitePath(moneyPlant.url), width: 552, height: 720 },
+  { src: sitePath(seashellJar.url), width: 405, height: 900 },
 ];
 const END_DECOR = [
-  { src: ship.url, width: 605, height: 900 },
-  { src: globe.url, width: 404, height: 640 },
-  { src: brassClock.url, width: 464, height: 900 },
+  { src: sitePath(ship.url), width: 605, height: 900 },
+  { src: sitePath(globe.url), width: 404, height: 640 },
+  { src: sitePath(brassClock.url), width: 464, height: 900 },
 ];
 
 const editsQuery = queryOptions({
@@ -108,7 +108,6 @@ function Index() {
   const { data: edits } = useSuspenseQuery(editsQuery);
   const { data: order } = useSuspenseQuery(orderQuery);
   const queryClient = useQueryClient();
-  const saveOrder = useServerFn(saveLibraryOrder);
   const [arrangeNote, setArrangeNote] = useState("");
   const [zoom, setZoom] = useState(1);
   const sensors = useSensors(
@@ -119,7 +118,7 @@ function Index() {
   );
   const orderMutation = useMutation({
     mutationFn: (input: { section: "unread" | "read"; bookIds: string[] }) =>
-      saveOrder({ data: input }),
+      saveLibraryOrder(input),
     onSuccess: async (result) => {
       if (result.ok) {
         setArrangeNote("");
@@ -214,7 +213,7 @@ function Index() {
   return (
     <div className="library-room min-h-screen">
       <img
-        src={coastalRoom.url}
+        src={sitePath(coastalRoom.url)}
         alt=""
         aria-hidden
         width={1792}
