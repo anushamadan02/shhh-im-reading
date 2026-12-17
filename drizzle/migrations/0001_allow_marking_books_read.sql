@@ -1,0 +1,2 @@
+ALTER TABLE public.library_edits DROP CONSTRAINT library_edits_action_check;
+ALTER TABLE public.library_edits ADD CONSTRAINT library_edits_action_check CHECK (action = ANY (ARRAY['add'::text, 'remove'::text, 'read'::text]));

@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797471814867,
+      "tag": "0000_create_library_edits",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797474012115,
+      "tag": "0001_allow_marking_books_read",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797474518153,
+      "tag": "0002_create_library_order",
+      "breakpoints": true
+    }
+  ]
+}
